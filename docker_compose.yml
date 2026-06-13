@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  server_v1:
+    build: ./server_v1
+    container_name: credit-card-server-v1
+    ports:
+      - "5001:5001"
+    environment:
+      - FLASK_ENV=production
+
+  server_v2:
+    build: ./server_v2
+    container_name: credit-card-server-v2
+    ports:
+      - "5002:5002"
+    environment:
+      - FLASK_ENV=production
+
+  client:
+    build: ./client
+    container_name: credit-card-client
+    ports:
+      - "5000:5000"
+    environment:
+      - SERVER_V1_URL=http://server_v1:5001/predict
+      - SERVER_V2_URL=http://server_v2:5002/predict
+    depends_on:
+      - server_v1
+      - server_v2
